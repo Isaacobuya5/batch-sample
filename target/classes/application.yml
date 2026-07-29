@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: reconciler
+
+  datasource:
+    url: jdbc:h2:mem:reconciler;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  h2:
+    console:
+      enabled: true          # http://localhost:8080/h2-console
+
+  batch:
+    jdbc:
+      initialize-schema: always   # create BATCH_ tables (dev only)
+    job:
+      enabled: false              # do NOT auto-run jobs at startup
+
+server:
+  port: 8097
+
+logging:
+  level:
+    ke.co.training.reconciler: INFO
+    org.springframework.batch: INFO
+  pattern:
+    console: "%d{HH:mm:ss} %-5level %-45.45logger{39} : %msg%n"
